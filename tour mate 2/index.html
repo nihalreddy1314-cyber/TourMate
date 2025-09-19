@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TourMate - Smart Travel Hub</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+
+    <header class="main-header">
+        <div class="logo">
+            <h1>TourMate</h1>
+            <p>Smart Travel Hub</p>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="#" class="active">Home</a></li>
+                <li><a href="hotels.html">Hotels</a></li>
+                <li><a href="destinations.html">Destinations</a></li>
+                <li><a href="reviews.html">Reviews</a></li>
+                <li><a href="planner.html">Trip Planner</a></li>
+                <li><a href="contact.html">Contact Us</a></li>
+            </ul>
+            <ul id="nav-auth">
+            </ul>
+        </nav>
+    </header>
+
+    <main class="hero-section">
+        <div class="overlay"></div>
+            <div class="hero-content">
+    <h1>Your Smart Travel Companion</h1>
+    <p>Discover incredible destinations, perfectly planned for your budget and style.</p>
+    
+    <p class="hero-description" style="max-width: 600px; margin: 30px auto; font-size: 1.1rem; line-height: 1.6;">
+        Use our AI-powered Budget Estimator and Trip Planner to create the perfect itinerary. Find budget-friendly hotels and explore with confidence using thousands of verified traveler reviews.
+    </p>
+    
+    <div class="hero-buttons">
+                <a href="planner.html" class="btn btn-plan">Plan My Trip</a>
+                <a href="destinations.html" class="btn btn-explore">Explore Now</a>
+    </div>
+         </div>
+             </div>
+</main>
+
+<section class="vehicle-rentals-section">
+    <div class="rentals-container">
+        <div class="rentals-content">
+            <div class="section-header">
+                <h2>Bike & Car Rentals</h2>
+                <p>Explore your destination with freedom. Find the perfect ride for your trip, from speedy bikes to comfortable cars.</p>
+            </div>
+
+            <form class="rentals-form" id="rentals-form">
+                <div class="vehicle-toggle">
+                    <button type="button" class="toggle-btn active" data-type="Bikes">
+                        <i class="fas fa-motorcycle"></i> Bikes
+                    </button>
+                    <button type="button" class="toggle-btn" data-type="Cars">
+                        <i class="fas fa-car"></i> Cars
+                    </button>
+                </div>
+
+                <div class="form-group">
+                    <label for="pickup-location">Pickup Location</label>
+                    <div class="input-wrapper">
+                        <i class="fas fa-map-marker-alt input-icon"></i>
+                        <input type="text" id="pickup-location" placeholder="City or Airport" required>
+                    </div>
+                </div>
+
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="pickup-date">Pickup Date</label>
+                        <input type="date" id="pickup-date" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="dropoff-date">Dropoff Date</label>
+                        <input type="date" id="dropoff-date" required>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-primary">Search Rentals</button>
+            </form>
+        </div>
+        <div class="rentals-image">
+            <img src="https://images.unsplash.com/photo-1558981403-c5f9899a28bc?ixlib=rb-4.0.3&auto=format&fit=crop&w=1740&q=80" alt="Person riding a motorcycle on a scenic road">
+        </div>
+    </div>
+</section>
+
+    <section class="features-section">
+        <div class="section-header">
+            <h2>Smart Travel Features</h2>
+            <p>Everything you need for the perfect budget-friendly adventure</p>
+        </div>
+    
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="card-image-container">
+                    <img src="https://i.pinimg.com/originals/43/1c/f6/431cf66c2e20021ec5d4b8c93cdbcc4f.jpg" alt="Hotel Building" class="card-image">
+                    <div class="card-icon-overlay">
+                        <i class="fas fa-hotel"></i>
+                    </div>
+                </div>
+                <div class="card-content">
+                    <h3>Budget Hotel Finder</h3>
+                    <p>Smart filters for price, location & amenities. Find perfect stays within your budget.</p>
+                    <button class="btn btn-learn-more">Learn More</button>
+                </div>
+            </div>
+            <div class="feature-card">
+                <div class="card-image-container">
+                    <img src="https://i.pinimg.com/originals/4c/33/28/4c332881208b7d2276e20903851a1518.jpg" alt="Tropical Destination" class="card-image">
+                    <div class="card-icon-overlay">
+                        <i class="fas fa-map-marked-alt"></i>
+                    </div>
+                </div>
+                <div class="card-content">
+                    <h3>Destination Discovery</h3>
+                    <p>Explore popular spots & hidden gems. Discover places you never knew existed.</p>
+                    <button class="btn btn-learn-more btn-orange">Learn More</button>
+                </div>
+            </div>
+            <div class="feature-card">
+                <div class="card-icon-container">
+                    <i class="fas fa-star"></i>
+                </div>
+                <div class="card-content">
+                    <h3>Verified Reviews</h3>
+                    <p>Real traveler experiences & ratings. Make informed decisions with trusted reviews.</p>
+                    <button class="btn btn-learn-more">Learn More</button>
+                </div>
+            </div>
+            
+            <div class="feature-card">
+                <div class="card-icon-container">
+                    <i class="fas fa-brain"></i>
+                </div>
+                <div class="card-content">
+                    <h3>AI Trip Planner</h3>
+                    <p>Get personalized recommendations like '2 days in Goa under ₹5000' tailored to you.</p>
+                    <button class="btn btn-learn-more btn-orange">Learn More</button>
+                </div>
+            </div>
+            <div class="feature-card">
+                <div class="card-icon-container">
+                    <i class="fas fa-paper-plane"></i>
+                </div>
+                <div class="card-content">
+                    <h3>Direct Navigation</h3>
+                    <p>Seamless Google Maps integration. Get directions to your chosen destinations instantly.</p>
+                    <button class="btn btn-learn-more">Learn More</button>
+                </div>
+            </div>
+            <div class="feature-card">
+                <div class="card-icon-container">
+                    <i class="fas fa-dollar-sign"></i>
+                </div>
+                <div class="card-content">
+                    <h3>Budget Optimization</h3>
+                    <p>Maximize your travel experience while minimizing costs. Smart spending suggestions.</p>
+                    <button class="btn btn-learn-more btn-orange">Learn More</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="why-choose-us-section">
+        <div class="section-header">
+            <h2>Why Choose TourMate?</h2>
+            <p>We’re not just another travel website. We’re your smart travel companion, designed to make amazing trips accessible to everyone.</p>
+        </div>
+    
+        <div class="why-choose-grid">
+            <div class="why-choose-item left-item">
+                <div class="why-choose-icon-box" style="background-color: #e0f4ff;">
+                    <i class="fas fa-bolt" style="color: #3498db;"></i>
+                </div>
+                <div class="why-choose-content">
+                    <h3>Budget-First Approach</h3>
+                    <p>We prioritize your wallet without compromising on quality. Smart algorithms find the best deals.</p>
+                </div>
+            </div>
+    
+            <div class="why-choose-item right-item">
+                <div class="why-choose-icon-box" style="background-color: #fff6e0;">
+                    <i class="fas fa-brain" style="color: #FFA500;"></i>
+                </div>
+                <div class="why-choose-content">
+                    <h3>AI-Powered Recommendations</h3>
+                    <p>Advanced AI analyzes your preferences to suggest perfect trips tailored just for you.</p>
+                </div>
+            </div>
+    
+            <div class="why-choose-item left-item">
+                <div class="why-choose-icon-box" style="background-color: #ffe0e6;">
+                    <i class="fas fa-heart" style="color: #FF6347;"></i>
+                </div>
+                <div class="why-choose-content">
+                    <h3>Trusted Reviews</h3>
+                    <p>Real experiences from verified travelers. No fake reviews, just honest recommendations.</p>
+                </div>
+            </div>
+    
+            <div class="why-choose-item right-item">
+                <div class="why-choose-icon-box" style="background-color: #e0f4ff;">
+                    <i class="fas fa-check-circle" style="color: #4CAF50;"></i>
+                </div>
+                <div class="why-choose-content">
+                    <h3>Seamless Experience</h3>
+                    <p>From search to navigation, everything works together for a smooth travel planning journey.</p>
+                </div>
+            </div>
+        </div>
+    
+        <div class="stats-bar">
+            <div class="stat-item">
+                <h3>50K+</h3>
+                <p>Happy Travelers</p>
+            </div>
+            <div class="stat-item">
+                <h3>1000+</h3>
+                <p>Destinations</p>
+            </div>
+            <div class="stat-item">
+                <h3>₹2000</h3>
+                <p>Avg. Savings</p>
+            </div>
+            <div class="stat-item">
+                <h3>4.6<i class="fas fa-star" style="color: #FFD700;"></i></h3>
+                <p>User Rating</p>
+            </div>
+        </div>
+    </section>
+    
+    <section class="health-section">
+        <div class="section-header">
+            <h2>Travel Health & Wellness 🩺</h2>
+            <p>Your health is a priority. Find nearby services or consult with a doctor online.</p>
+        </div>
+        <div class="health-grid">
+            <div class="health-card">
+                <i class="fas fa-map-marker-alt"></i>
+                <h3>Nearby Medical Services</h3>
+                <p>Find the closest hospitals, clinics, and pharmacies. Get directions instantly via Google Maps.</p>
+                <form class="health-form" id="nearby-health-form">
+                    <input type="text" name="location" placeholder="Enter Your City or Pin Code" required>
+                    <button type="submit" class="btn btn-health">Find Services</button>
+                </form>
+            </div>
+            <div class="health-card">
+                <i class="fas fa-user-md"></i>
+                <h3>Online Doctor Consultation</h3>
+                <p>Connect with a certified doctor from anywhere in the world for immediate health advice.</p>
+                <form class="health-form" id="online-consultation-form">
+                    <input type="text" name="problem" placeholder="Describe your problem" required>
+                    <button type="submit" class="btn btn-health">Book a Consultation</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <section class="testimonials-section">
+        <div class="section-header">
+            <h2>What Travelers Say</h2>
+            <p>Real experiences from real travelers who saved money and created amazing memories</p>
+        </div>
+    
+        <div class="testimonials-grid">
+            <div class="testimonial-card">
+                <div class="quote-icon">
+                    <i class="fas fa-quote-left"></i>
+                </div>
+                <div class="rating">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                </div>
+                <p>"TourMate helped me plan an incredible 4-day Goa trip for just ₹4500! The AI recommendations were spot-on and I discovered hidden beaches I never knew existed."</p>
+                <div class="testimonial-tag">Goa Budget Trip</div>
+                <div class="testimonial-author">
+                    <div class="author-name">Priya Sharma</div>
+                    <div class="author-location">Delhi</div>
+                </div>
+            </div>
+    
+            <div class="testimonial-card">
+                <div class="quote-icon">
+                    <i class="fas fa-quote-left"></i>
+                </div>
+                <div class="rating">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                </div>
+                <p>"The budget hotel finder is a game-changer! Found a great hotel in Manali with all amenities for 60% less than other booking sites. Highly recommended!"</p>
+                <div class="testimonial-tag">Manali Adventure</div>
+                <div class="testimonial-author">
+                    <div class="author-name">Rahul Patel</div>
+                    <div class="author-location">Mumbai</div>
+                </div>
+            </div>
+    
+            <div class="testimonial-card">
+                <div class="quote-icon">
+                    <i class="fas fa-quote-left"></i>
+                </div>
+                <div class="rating">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                </div>
+                <p>"As a solo female traveler, the verified reviews gave me confidence. Every recommendation was accurate and the navigation feature made exploring so easy!"</p>
+                <div class="testimonial-tag">Kerala Backwaters</div>
+                <div class="testimonial-author">
+                    <div class="author-name">Sarah Johnson</div>
+                    <div class="author-location">Bangalore</div>
+                </div>
+            </div>
+    
+            <div class="testimonial-card">
+                <div class="quote-icon">
+                    <i class="fas fa-quote-left"></i>
+                </div>
+                <div class="rating">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                </div>
+                <p>"The AI trip planner suggested a perfect weekend itinerary for Ooty under ₹3000. Everything was planned perfectly - transport, stay, and activities!"</p>
+                <div class="testimonial-tag">Ooty Weekend</div>
+                <div class="testimonial-author">
+                    <div class="author-name">Arjun Kumar</div>
+                    <div class="author-location">Chennai</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="call-to-action">
+        <p>Ready to create your own success story?</p>
+        <button class="btn btn-plan">Start Planning Your Trip</button>
+    </section>
+    
+    <footer class="main-footer">
+        <div class="footer-grid">
+            <div class="footer-col">
+                <div class="logo">
+                    <h2>TourMate</h2>
+                    <p class="tagline">Smart Travel Hub</p>
+                </div>
+                <p class="footer-description">
+                    Your intelligent travel companion for discovering amazing destinations while staying within budget. We make smart tourism accessible to everyone.
+                </p>
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+    
+            <div class="footer-col">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="#">About Us</a></li>
+                    <li><a href="#">How It Works</a></li>
+                    <li><a href="#">Budget Calculator</a></li>
+                    <li><a href="#">Travel Tips</a></li>
+                    <li><a href="#">Partner Hotels</a></li>
+                    <li><a href="#">Careers</a></li>
+                </ul>
+            </div>
+    
+            <div class="footer-col">
+                <h3>Contact Us</h3>
+                <div class="contact-info">
+                    <p><i class="fas fa-envelope"></i> hello@tourmate.com</p>
+                    <p><i class="fas fa-phone"></i> +91-9876543210</p>
+                    <p><i class="fas fa-map-marker-alt"></i> 123 Travel Street <br>Smart City, India 560001</p>
+                </div>
+            </div>
+        </div>
+    
+        <div class="footer-bottom">
+            <p>© 2024 TourMate - Smart Travel Hub. All rights reserved.</p>
+            <div class="footer-links">
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms of Service</a>
+                <a href="#">Cookie Policy</a>
+            </div>
+        </div>
+    </footer>
+    <div id="login-modal" class="auth-modal">
+        <div class="auth-modal-content">
+            <span class="close-btn" id="close-login">&times;</span>
+            <h2>Login to TourMate</h2>
+            <form id="login-form">
+                <div class="form-group">
+                    <label for="login-username">Username</label>
+                    <input type="text" id="login-username" name="username" required>
+                </div>
+                <div class="form-group">
+                    <label for="login-password">Password</label>
+                    <input type="password" id="login-password" name="password" required>
+                </div>
+                <button type="submit" class="btn-submit">Login</button>
+                <p id="login-message" class="auth-message"></p>
+            </form>
+            <p class="auth-switch">Don't have an account? <a href="#" id="show-signup-link">Sign Up</a></p>
+        </div>
+    </div>
+
+    <div id="signup-modal" class="auth-modal">
+        <div class="auth-modal-content">
+            <span class="close-btn" id="close-signup">&times;</span>
+            <h2>Create an Account</h2>
+            <form id="signup-form">
+                <div class="form-group">
+                    <label for="signup-username">Username</label>
+                    <input type="text" id="signup-username" name="username" required>
+                </div>
+                <div class="form-group">
+                    <label for="signup-password">Password</label>
+                    <input type="password" id="signup-password" name="password" required>
+                </div>
+                <div class="form-group">
+                    <label for="signup-confirm-password">Confirm Password</label>
+                    <input type="password" id="signup-confirm-password" name="confirm-password" required>
+                </div>
+                <button type="submit" class="btn-submit">Sign Up</button>
+                 <p id="signup-message" class="auth-message"></p>
+            </form>
+            <p class="auth-switch">Already have an account? <a href="#" id="show-login-link">Login</a></p>
+        </div>
+    </div>
+    <script src="script.js"></script>
+    <script src="auth.js"></script> ```
+</body>
+</html>

@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Trip Planner - TourMate</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+
+    <header class="main-header">
+        <div class="logo">
+            <h1>TourMate</h1>
+            <p>Smart Travel Hub</p>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="hotels.html">Hotels</a></li>
+                <li><a href="destinations.html">Destinations</a></li>
+                <li><a href="reviews.html">Reviews</a></li>
+                <li><a href="planner.html" class="active">Trip Planner</a></li>
+                <li><a href="contact.html">Contact Us</a></li>
+            </ul>
+            <ul id="nav-auth">
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="ai-planner-section" id="ai-planner-section">
+        <div class="section-header">
+            <h2>Meet Your AI Travel Agent 🤖</h2>
+            <p>Your smart assistant for creating the perfect trip on the perfect budget.</p>
+        </div>
+
+        <div class="ai-agent-box">
+            <div class="ai-agent-chat">
+                <div class="agent-message">
+                    <div class="agent-avatar">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <div class="message-content">
+                        <p>Hello! I'm your AI Travel Agent. To get started, please tell me your total budget and the number of days for your trip. I'll suggest the best destinations for you!</p>
+                    </div>
+                </div>
+
+               <form class="ai-agent-form" id="ai-planner-form">
+                    <div class="form-group">
+                        <label for="total-budget">My Total Budget is (₹)</label>
+                        <input type="number" id="total-budget" name="total-budget" placeholder="e.g., 20000" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="trip-days">I want to travel for (days)</label>
+                        <input type="number" id="trip-days" name="trip-days" placeholder="e.g., 5" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="trip-persons">Number of Persons</label>
+                        <input type="number" id="trip-persons" name="trip-persons" placeholder="e.g., 2" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Suggest Destinations</button>
+                </form>
+            
+            <div class="ai-results-container" id="ai-results-container">
+                </div>
+        </div>
+        <p class="disclaimer-note"><strong>Please note:</strong> All budget estimations are a close approximation designed to be a strong starting point for your planning. Actual costs may vary based on real-time pricing and personal choices.</p>
+    </section>
+        </main>
+    
+    <footer class="main-footer">
+        <div class="footer-bottom">
+            <p>© 2025 TourMate - Smart Travel Hub. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+ <div id="login-modal" class="auth-modal">
+        <div class="auth-modal-content">
+            <span class="close-btn" id="close-login">&times;</span>
+            <h2>Login to TourMate</h2>
+            <form id="login-form">
+                <div class="form-group">
+                    <label for="login-username">Username</label>
+                    <input type="text" id="login-username" name="username" required>
+                </div>
+                <div class="form-group">
+                    <label for="login-password">Password</label>
+                    <input type="password" id="login-password" name="password" required>
+                </div>
+                <button type="submit" class="btn-submit">Login</button>
+                <p id="login-message" class="auth-message"></p>
+            </form>
+            <p class="auth-switch">Don't have an account? <a href="#" id="show-signup-link">Sign Up</a></p>
+        </div>
+    </div>
+
+    <div id="signup-modal" class="auth-modal">
+        <div class="auth-modal-content">
+            <span class="close-btn" id="close-signup">&times;</span>
+            <h2>Create an Account</h2>
+            <form id="signup-form">
+                <div class="form-group">
+                    <label for="signup-username">Username</label>
+                    <input type="text" id="signup-username" name="username" required>
+                </div>
+                <div class="form-group">
+                    <label for="signup-password">Password</label>
+                    <input type="password" id="signup-password" name="password" required>
+                </div>
+                <div class="form-group">
+                    <label for="signup-confirm-password">Confirm Password</label>
+                    <input type="password" id="signup-confirm-password" name="confirm-password" required>
+                </div>
+                <button type="submit" class="btn-submit">Sign Up</button>
+                 <p id="signup-message" class="auth-message"></p>
+            </form>
+            <p class="auth-switch">Already have an account? <a href="#" id="show-login-link">Login</a></p>
+        </div>
+    </div>
+    <script src="script.js"></script>
+    <script src="auth.js"></script> 
+</body>
+</html>

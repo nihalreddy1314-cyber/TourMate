@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Destinations - TourMate Smart Travel Hub</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.7.1/leaflet.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.7.1/leaflet.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+
+        body {
+            line-height: 1.6;
+            color: #333;
+            background-color: #f4f7f9; /* Light grey background */
+        }
+
+        /* --- Header (Assuming from style.css) --- */
+        .main-header {
+            background: white;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            padding: 15px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+        .logo h1 { font-size: 24px; color: #333; }
+        .logo p { font-size: 12px; color: #666; }
+        nav { display: flex; align-items: center; gap: 40px; }
+        nav ul { list-style: none; display: flex; gap: 30px; }
+        nav a { text-decoration: none; color: #555; font-weight: 500; }
+        nav a.active { color: #007bff; }
+        /* --- End Header --- */
+
+        /* Main Content Layout */
+        .main-content {
+            max-width: 1400px; /* Wider layout */
+            margin: 0 auto;
+            padding: 120px 40px 40px; /* More padding top for fixed header */
+            display: grid;
+            grid-template-columns: 2.5fr 1fr; /* Give more space to cards */
+            gap: 30px;
+            align-items: flex-start;
+        }
+
+        /* Destinations Grid Section */
+        .destinations-section {
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.07);
+        }
+
+        .section-header {
+            margin-bottom: 20px; /* Adjusted margin */
+        }
+
+        .section-header h2 {
+            font-size: 2rem;
+            color: #2c3e50;
+            margin-bottom: 0.5rem;
+        }
+
+        .section-header p {
+            color: #666;
+            font-size: 1.1rem;
+        }
+        
+        /* --- NEW: Search Bar Styles --- */
+        .search-container {
+            position: relative;
+            margin-bottom: 30px;
+        }
+        .search-icon {
+            position: absolute;
+            top: 50%;
+            left: 15px;
+            transform: translateY(-50%);
+            color: #999;
+        }
+        #destination-search {
+            width: 100%;
+            padding: 15px 20px 15px 45px; /* Padding for icon */
+            border-radius: 8px;
+            border: 1px solid #ddd;
+            font-size: 1rem;
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+        #destination-search:focus {
+            outline: none;
+            border-color: #3498db;
+            box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.2);
+        }
+        /* --- End Search Bar Styles --- */
+
+        .destinations-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        .no-results-message {
+            grid-column: 1 / -1; /* Span full width */
+            text-align: center;
+            padding: 50px 20px;
+            color: #777;
+            font-size: 1.2rem;
+        }
+
+        /* Destination Card Styling */
+        .destination-card {
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            background: #fff;
+            border: 1px solid #eef;
+        }
+        .destination-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.12);
+        }
+        .card-image-container { position: relative; height: 220px; }
+        .destination-image { width: 100%; height: 100%; object-fit: cover; transition: transform 0.3s ease; }
+        .destination-card:hover .destination-image { transform: scale(1.05); }
+        .destination-badge { position: absolute; top: 15px; left: 15px; background: linear-gradient(45deg, #007bff, #0056b3); color: white; padding: 5px 12px; border-radius: 20px; font-size: 0.8rem; font-weight: bold; box-shadow: 0 2px 5px rgba(0,0,0,0.2); }
+        .destination-content { padding: 20px; }
+        .destination-name { font-size: 1.5rem; font-weight: bold; color: #2c3e50; margin-bottom: 5px; }
+        .destination-location { color: #666; margin-bottom: 15px; display: flex; align-items: center; gap: 5px; font-size: 0.9rem; }
+        .destination-description { color: #555; font-size: 0.95rem; margin-bottom: 15px; line-height: 1.5; }
+        .destination-highlights { display: flex; flex-wrap: wrap; gap: 8px; padding-top: 15px; border-top: 1px solid #f0f0f0; }
+        .highlight { background: #eaf4ff; color: #0056b3; padding: 4px 10px; border-radius: 15px; font-size: 0.8rem; font-weight: 500; }
+
+        /* Map Sidebar */
+        .map-sidebar { background: white; border-radius: 12px; box-shadow: 0 8px 30px rgba(0,0,0,0.07); overflow: hidden; position: sticky; top: 120px; }
+        .map-header { background: linear-gradient(45deg, #3498db, #2980b9); color: white; padding: 20px; text-align: center; }
+        .map-header h3 { margin-bottom: 8px; font-size: 1.4rem; }
+        .current-location { display: flex; align-items: center; justify-content: center; gap: 8px; opacity: 0.9; }
+        #map { height: 350px; width: 100%; }
+        .map-controls { padding: 15px; background-color: #f8f9fa; }
+        .travel-options { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+        .travel-option { padding: 10px; background: #fff; border: 1px solid #ddd; border-radius: 8px; text-align: center; cursor: pointer; transition: all 0.3s ease; font-size: 0.9rem; }
+        .travel-option.active, .travel-option:hover { background: #3498db; color: white; border-color: #3498db; transform: translateY(-2px); box-shadow: 0 4px 10px rgba(52, 152, 219, 0.3); }
+
+        /* Loading Animation */
+        .loader { display: flex; justify-content: center; align-items: center; min-height: 300px; }
+        .spinner { width: 56px; height: 56px; border-radius: 50%; border: 8px solid #f3f3f3; border-top: 8px solid #3498db; animation: spin 1s linear infinite; }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+
+        /* Responsive Design */
+        @media (max-width: 1024px) {
+            .main-content { grid-template-columns: 1fr; }
+            .map-sidebar { position: relative; top: auto; }
+        }
+         @media (max-width: 768px) {
+            .main-content { padding: 100px 20px 20px; }
+            .destinations-grid { grid-template-columns: 1fr; }
+         }
+    </style>
+</head>
+<body>
+    <header class="main-header">
+        <div class="logo">
+            <h1>TourMate</h1>
+            <p>Smart Travel Hub</p>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="hotels.html">Hotels</a></li>
+                <li><a href="#" class="active">Destinations</a></li>
+                <li><a href="reviews.html">Reviews</a></li>
+                <li><a href="planner.html">Trip Planner</a></li>
+                <li><a href="contact.html">Contact Us</a></li>
+            </ul>
+            <ul id="nav-auth"></ul>
+        </nav>
+    </header>
+
+    <div class="main-content">
+        <section class="destinations-section">
+            <div class="section-header">
+                <h2>Popular Destinations</h2>
+                <p>Click on a card to explore the location on the interactive map.</p>
+            </div>
+            
+            <div class="search-container">
+                <i class="fas fa-search search-icon"></i>
+                <input type="text" id="destination-search" placeholder="Search by name, location, or keyword (e.g., 'Beach')">
+            </div>
+            
+            <div class="destinations-grid" id="destinations-grid">
+                <div class="loader"><div class="spinner"></div></div>
+            </div>
+        </section>
+
+        <aside class="map-sidebar">
+            <div class="map-header">
+                <h3><i class="fas fa-map-marked-alt"></i> Interactive Map</h3>
+                <div class="current-location">
+                    <i class="fas fa-location-dot"></i>
+                    <span id="user-location">Hyderabad, India</span>
+                </div>
+            </div>
+            <div id="map"></div>
+            <div class="map-controls">
+                <div class="travel-options">
+                    <div class="travel-option active" data-mode="driving"><i class="fas fa-car"></i> Driving</div>
+                    <div class="travel-option" data-mode="transit"><i class="fas fa-bus"></i> Transit</div>
+                    <div class="travel-option" data-mode="walking"><i class="fas fa-walking"></i> Walking</div>
+                    <div class="travel-option" data-mode="flight"><i class="fas fa-plane"></i> Flight</div>
+                </div>
+            </div>
+        </aside>
+    </div>
+
+    <script>
+        const destinations = [
+             { id: 1, name: "Taj Mahal", location: "Agra, Uttar Pradesh", image: "https://images.unsplash.com/photo-1564507592333-c60657eea523?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80", description: "An ivory-white marble mausoleum on the south bank of the Yamuna river.", highlights: ["UNESCO", "Architecture", "History"], coordinates: [27.1751, 78.0421], badge: "UNESCO Heritage" },
+             { id: 2, name: "Goa Beaches", location: "Goa, India", image: "https://images.unsplash.com/photo-1512343879784-a960bf40e7f2?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80", description: "Famous for its golden sandy beaches, vibrant nightlife, and Portuguese heritage.", highlights: ["Beaches", "Nightlife", "Water Sports"], coordinates: [15.2993, 74.1240], badge: "Beach Paradise" },
+             { id: 3, name: "Kashmir Valley", location: "Srinagar, Kashmir", image: "https://images.unsplash.com/photo-1605649487212-47bdab064df7?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80", description: "Often called 'Paradise on Earth' for its stunning landscapes and serene lakes.", highlights: ["Dal Lake", "Mountains", "Houseboats"], coordinates: [34.0837, 74.7973], badge: "Paradise on Earth" },
+             { id: 4, name: "Mumbai", location: "Maharashtra, India", image: "image copy 7.png", description: "The financial capital and Bollywood hub of India, a bustling metropolis.", highlights: ["Bollywood", "Marine Drive", "Street Food"], coordinates: [19.0760, 72.8777], badge: "City of Dreams" },
+             { id: 5, name: "Leh Ladakh", location: "Ladakh, India", image: "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80", description: "A high-altitude desert region known for its monasteries and stark beauty.", highlights: ["Adventure", "Monasteries", "High Altitude"], coordinates: [34.1526, 77.5771], badge: "Adventure Hub" },
+             { id: 6, name: "Kerala Backwaters", location: "Alleppey, Kerala", image: "image copy 6.png", description: "A serene network of waterways, lagoons, and lakes perfect for houseboat cruises.", highlights: ["Houseboats", "Nature", "Ayurveda"], coordinates: [9.4981, 76.3388], badge: "God's Own Country" }
+        ];
+
+        let map;
+        const destinationMarkers = {};
+
+        function initMap() {
+            const defaultLocation = [17.3850, 78.4867];
+            map = L.map('map').setView(defaultLocation, 5);
+            L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors' }).addTo(map);
+            L.marker(defaultLocation).addTo(map).bindPopup('Your Location (Hyderabad)');
+            addDestinationMarkers();
+        }
+
+        function addDestinationMarkers() {
+            destinations.forEach(dest => {
+                const marker = L.marker(dest.coordinates).addTo(map).bindPopup(`<b>${dest.name}</b>`);
+                destinationMarkers[dest.id] = marker;
+            });
+        }
+        
+        function focusOnMap(destinationId) {
+            const dest = destinations.find(d => d.id === destinationId);
+            if (dest && map) {
+                map.setView(dest.coordinates, 13, { animate: true, pan: { duration: 1 } });
+                if (destinationMarkers[dest.id]) {
+                    destinationMarkers[dest.id].openPopup();
+                }
+            }
+        }
+
+        function createDestinationCard(dest) {
+            const highlightsHTML = dest.highlights.map(h => `<span class="highlight">${h}</span>`).join('');
+            return `<div class="destination-card" onclick="focusOnMap(${dest.id})"> <div class="card-image-container"> <img src="${dest.image}" alt="${dest.name}" class="destination-image"> <div class="destination-badge">${dest.badge}</div> </div> <div class="destination-content"> <h3 class="destination-name">${dest.name}</h3> <p class="destination-location"> <i class="fas fa-map-marker-alt"></i> ${dest.location} </p> <p class="destination-description">${dest.description}</p> <div class="destination-highlights"> ${highlightsHTML} </div> </div> </div>`;
+        }
+        
+        // UPDATED function to render destinations based on an array
+        function renderDestinations(destinationsToRender) {
+            const grid = document.getElementById('destinations-grid');
+            if (destinationsToRender.length === 0) {
+                grid.innerHTML = `<div class="no-results-message"><i class="fas fa-search" style="font-size: 2rem; margin-bottom: 1rem;"></i><p>No destinations found. Try a different search term.</p></div>`;
+                return;
+            }
+            grid.innerHTML = destinationsToRender.map(createDestinationCard).join('');
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            initMap();
+            
+            // Initial render with a loading simulation
+            const grid = document.getElementById('destinations-grid');
+            setTimeout(() => {
+                renderDestinations(destinations);
+            }, 800);
+            
+            // --- NEW: Search Functionality ---
+            const searchInput = document.getElementById('destination-search');
+            searchInput.addEventListener('keyup', (e) => {
+                const searchTerm = e.target.value.toLowerCase().trim();
+                
+                const filteredDests = destinations.filter(dest => {
+                    const searchableText = [
+                        dest.name,
+                        dest.location,
+                        dest.badge,
+                        ...dest.highlights
+                    ].join(' ').toLowerCase();
+                    
+                    return searchableText.includes(searchTerm);
+                });
+                
+                renderDestinations(filteredDests);
+            });
+        });
+    </script>
+    <script src="auth.js"></script>
+</body>
+</html>
